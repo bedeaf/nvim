@@ -109,7 +109,8 @@ return {
     cmdline = {enabled = false},
   }},
   {'nvim-treesitter/nvim-treesitter', opts = function(_, opts)
-    opts.ensure_installed = {}
+    -- Only C++ beyond Neovim's bundled parsers (C, Lua, ...); building it needs tree-sitter-cli.
+    opts.ensure_installed = {'cpp'}
     opts.folds = {enable = false}
   end},
   {'stevearc/conform.nvim', opts = {formatters_by_ft = {

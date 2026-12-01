@@ -15,7 +15,7 @@ My Neovim configuration for C, C++, C#, Go and systems work. LazyVim supplies th
 
 ## Use
 
-Tested with Neovim 0.12.6 on Linux. Requires Git, a C toolchain, Python 3, ripgrep and fd; install the compilers, language servers and debug adapters for the languages you use. Clipboard integration on X11 needs xclip or xsel.
+Tested with Neovim 0.12.6 on Linux. Requires Git, a C toolchain, Python 3, ripgrep, fd and tree-sitter-cli (builds the C++ parser on first start); install the compilers, language servers and debug adapters for the languages you use. Clipboard integration on X11 needs xclip or xsel.
 
 Back up your existing configuration, then place this repository at `~/.config/nvim`. Start `nvim`; the existing lazy.nvim bootstrap installs plugins. `lazy-lock.json` records plugin revisions; `:Lazy restore` restores them. No separate installation script is needed.
 
