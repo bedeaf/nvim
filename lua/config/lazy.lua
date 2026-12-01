@@ -8,6 +8,8 @@ vim.opt.rtp:prepend(lazypath)
 require('lazy').setup({
   spec = {
     {'LazyVim/LazyVim', import = 'lazyvim.plugins', version = false},
+    {import = 'lazyvim.plugins.extras.coding.mini-surround'},
+    {import = 'lazyvim.plugins.extras.ui.treesitter-context'},
     {import = 'plugins'},
   },
   defaults = {lazy = false, version = false},
