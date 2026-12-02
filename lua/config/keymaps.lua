@@ -180,3 +180,6 @@ local function help()
 end
 vim.api.nvim_create_user_command('KolayTuslar', help, {})
 map('n', '<leader>?', help, {desc = 'Günlük tuşlar'})
+
+-- Claude Code: sağ bölmede terminal olarak aç (kapatmak: /exit veya :q)
+map('n', '<leader>cc', '<cmd>vsplit | terminal claude<CR>', {desc = 'Claude Code'})
