@@ -180,3 +180,8 @@ local function help()
 end
 vim.api.nvim_create_user_command('KolayTuslar', help, {})
 map('n', '<leader>?', help, {desc = 'Günlük tuşlar'})
+
+-- Claude Code: Space cc shows / hides a 30% right split (lua/custom/claude.lua).
+require('custom.claude').setup()
+-- Git / GitHub: Space gc commit, gu push, gN branch, gn new PR, gw open PR (lua/custom/github.lua).
+require('custom.github').setup()
