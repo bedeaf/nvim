@@ -47,7 +47,7 @@ function M.attach(client, buf)
   map('n', 'gr', function() require('mini.extra').pickers.lsp({scope = 'references'}) end, 'Kullanımları bul')
   map('n', 'gi', lsp.implementation, 'Uygulamaya git')
   map('n', 'gy', lsp.type_definition, 'Tür tanımına git')
-  map('n', 'K', lsp.hover, 'Belgelendirme')
+  -- K comes from doctr (lua/plugins/doctr.lua): Turkish explanation in C/C++, normal hover elsewhere.
   map('n', '<leader>rn', lsp.rename, 'Sembolü yeniden adlandır')
   map({'n', 'x'}, '<leader>ca', lsp.code_action, 'Kod düzeltmesi / refactoring')
   map('n', '<leader>ch', function()
