@@ -160,6 +160,7 @@ local function help()
       'Space / / cg     Projede metin ara',
       'F2 / Space rn    Sembolü yeniden adlandır',
       'F4               Kod eylemi / refactoring',
+      'K                Türkçe açıklama (C/C++)',
       'gO / Space cs    Dosya sembolleri (C#: gO)',
       'Space cS / co    Proje sembolleri / dosya taslağı',
       'gl / Space cI    Satır hatası / dil araçlarının durumu',

@@ -12,6 +12,7 @@ My Neovim configuration for C, C++, C#, Go and systems work. LazyVim supplies th
 - Language servers are enabled when their executables are available. Project Python environments take precedence over unrelated inherited environments.
 - Harpoon lists are scoped to the project; Oil handles directory edits and Snacks handles search.
 - A quiet monochrome UI with text labels, compact status information and no dashboard.
+- `K` in C/C++ opens [doctr.nvim](https://github.com/bedeaf/doctr.nvim): the signature under the cursor read out in Turkish, plus the Turkish glibc manual and Turkish man pages. Other filetypes keep the language server hover.
 
 ## Use
 
@@ -30,6 +31,7 @@ The leader is Space. Useful keys:
 | `F7` | Project terminal |
 | `F5` / `F9` | Debug / breakpoint |
 | `F2` / `F4` | Rename / code action |
+| `K` | Explain the name under the cursor in Turkish (C/C++); `?` in the window opens the signature-reading guide |
 | `Space ba` / `Space bh` | Pin file / open pinned files |
 | `-` | Edit directory with Oil |
 | `Space ?` | Key reference |
