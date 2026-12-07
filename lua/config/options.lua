@@ -62,7 +62,10 @@ g.trouble_lualine = false
 opt.number = true
 opt.relativenumber = false
 opt.laststatus = 3
-opt.signcolumn = 'yes:1'
+-- Signs (E, git +/~) sit in the line-number column; the cursor's line shows by its number.
+opt.statuscolumn = ''
+opt.signcolumn = 'number'
+opt.cursorlineopt = 'number'
 opt.numberwidth = 3
 opt.updatetime = 250
 opt.timeoutlen = 600
