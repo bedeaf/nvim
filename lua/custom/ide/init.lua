@@ -81,7 +81,7 @@ function M.attach(client, buf)
 end
 
 function M.setup()
-  vim.o.signcolumn = 'auto:1'
+  vim.o.signcolumn = 'number'
   vim.o.updatetime = 250
   vim.diagnostic.config({
     virtual_text = {current_line = true, spacing = 2, source = 'if_many'},

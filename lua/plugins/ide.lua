@@ -76,7 +76,7 @@ return {
     opts.options.theme = 'eyes'
     -- Compact modes and width-aware detail, inspired by mini.statusline.
     opts.sections = {
-      lualine_a = {{'mode', cond = visible, fmt = function(mode) return mode:sub(1, 1) end}},
+      lualine_a = {{'mode', cond = visible, fmt = function(mode) return mode == 'NORMAL' and '' or mode:sub(1, 1) end}},
       lualine_b = {{'branch', cond = function() return visible() and vim.o.columns >= 100 end}},
       lualine_c = {{'filename', path = 1, cond = visible, symbols = {modified = '+', readonly = '-', unnamed = '', newfile = ''}},
         {'diagnostics', cond = visible, symbols = {error = 'E ', warn = 'W ', info = 'I ', hint = 'H '}}},
@@ -104,7 +104,7 @@ return {
       ['<S-Tab>'] = {'snippet_backward', 'select_prev', 'fallback'}},
     signature = {enabled = true, window = {border = 'rounded'}},
     completion = {documentation = {auto_show = true, auto_show_delay_ms = 400, window = {border = 'rounded'}},
-      menu = {border = 'rounded', draw = {columns = {{'label', 'label_description'}, {'kind'}}}},
+      menu = {border = 'rounded', draw = {columns = {{'label', 'label_description'}, {'kind_icon'}}}},
       list = {selection = {preselect = true, auto_insert = false}}, ghost_text = {enabled = false}},
     cmdline = {enabled = false},
   }},
