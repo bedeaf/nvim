@@ -225,7 +225,20 @@ function M.setup()
     end
     vim.cmd.redrawtabline()
   end
-  api.nvim_create_autocmd({'BufEnter', 'WinEnter', 'UIEnter', 'BufFilePost', 'BufWritePost', 'BufModifiedSet'}, {group = group, callback = enter})
+  api.nvim_create_autocmd({'BufEnter', 'WinEnter', 'UIEnter', 'BufFilePost', 'BufWritePost'}, {group = group, callback = enter})
+  -- BufModifiedSet was removed in Neovim 0.13. Its documented replacement,
+  -- OptionSet 'modified', does not fire in 0.13.0 (neither on edits nor on
+  -- :set nomodified), so text changes are watched as well and enter() runs
+  -- only when a buffer's 'modified' flag actually flips.
+  api.nvim_create_autocmd('OptionSet', {group = group, pattern = 'modified', callback = enter})
+  local modified = {}
+  api.nvim_create_autocmd({'TextChanged', 'TextChangedI', 'TextChangedP', 'BufReadPost', 'BufWritePost', 'BufDelete'}, {group = group, callback = function(ev)
+    if ev.event == 'BufDelete' then modified[ev.buf] = nil return end
+    local now = vim.bo[ev.buf].modified
+    if modified[ev.buf] == now then return end
+    modified[ev.buf] = now
+    if ev.event:find('^TextChanged') then enter() end
+  end})
   api.nvim_create_autocmd('TabClosed', {group = group, callback = function()
     for tab in pairs(tabs) do if not api.nvim_tabpage_is_valid(tab) then tabs[tab] = nil end end
   end})
